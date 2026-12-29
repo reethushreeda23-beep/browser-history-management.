@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Browser History Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>Browser History Manager</h1>
+    <p>A doubly linked list in action. Visit sites, go back and forward, and watch the <code>prev</code> and <code>next</code> pointers change.</p>
+  </header>
+
+  <section class="browser" aria-label="Browser">
+    <div class="toolbar">
+      <button id="backBtn" title="Back" aria-label="Back">&#8592;</button>
+      <button id="fwdBtn" title="Forward" aria-label="Forward">&#8594;</button>
+      <form id="visitForm" autocomplete="off">
+        <label class="sr" for="urlInput">Website URL</label>
+        <input id="urlInput" type="text" maxlength="99" placeholder="Enter website URL, e.g. google.com" spellcheck="false">
+        <button type="submit" class="go">Visit website</button>
+      </form>
+    </div>
+    <div class="page" id="page">
+      <p class="page-label">Current website</p>
+      <p class="page-url" id="pageUrl">None yet</p>
+    </div>
+  </section>
+
+  <section aria-label="Linked list">
+    <div class="section-head">
+      <h2>Linked list</h2>
+      <div class="actions">
+        <button id="historyBtn" class="ghost">Display history</button>
+        <button id="clearBtn" class="ghost">Reset</button>
+      </div>
+    </div>
+    <div class="track" id="track" tabindex="0" aria-live="polite"></div>
+  </section>
+
+  <section class="console" aria-label="Output">
+    <h2>Output</h2>
+    <pre id="log" aria-live="polite"></pre>
+  </section>
+
+  <footer>Rules from the C program: a new visit deletes every node after the current one. URLs are limited to 99 characters with no spaces.</footer>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
